@@ -29,8 +29,21 @@ SEEV 预测用户会看哪里：显著性 S、视线转移的努力 EF、信息�
 FORT：参照系转换增加判断成本，转换越多越容易慢或出错（第 180 页）。航向上更适合即时转向，北向上有利于整体理解和规划（第 185 页）。地图与视向对齐可减少方向转换需求（第 195 页）。例子：课堂「你在这里」地图实验以反应时和错误率比较对齐与错位（第 195 页）。
 `;
 
-function buildSystem(version = window.CONFIG.VERSION) {
-  const sections = [AGENT_MD, KNOWLEDGE];
+const W09_KNOWLEDGE = `
+## W09 工作记忆：从「神奇的七」到「四」
+出处口径：以下页码对应独立的《北师大_工程心理学_W09.pdf》，不是 W05–08 合订 PDF。
+- 工作记忆在短时间内维持信息并进行加工。Baddeley 模型区分中央执行、语音回路、视空间画板与情景缓冲器，情景缓冲器是后来加入的成分（第 7–9 页）。
+- 容量取决于测量条件。允许复述与组块时约 7 个项目；限制这些策略时，课件概括年轻成人的核心容量约 3–5 个组块。组块是可以作为整体编码的有意义单位（第 11–15 页）。
+- 界面设计应降低不必要的记忆负担，提供可回看的选项和状态，支持有意义的分组。识别与无提示回忆的任务不同，不能把 7±2 当作菜单条目上限（第 22–23、28 页）。
+- 自编案例：选课时可把已选课程、上课时间和冲突状态留在列表旁，方便学生回看与比较。课程原则参考第 22–23、28 页。
+`;
+function buildSystem(version = window.CONFIG.VERSION, { includeW09 = false } = {}) {
+  // 保留已归档评估的原提示，普通对话启用课件补充。
+  const knowledge = includeW09
+    ? KNOWLEDGE.replace('W09、W10 暂无经核实的课件。', 'W09 用独立的工作记忆课件，W10 暂无经核实的课件。')
+    : KNOWLEDGE;
+  const sections = [AGENT_MD, knowledge];
+  if (includeW09) sections.push(W09_KNOWLEDGE);
   if (version === 'v2' || (version === 'dev' && window.CONFIG.USE_W5_SKILL)) sections.push(window.W5_SKILL);
   return sections.join('\n\n');
 }

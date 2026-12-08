@@ -104,7 +104,7 @@
     res[t.id] = { busy: true }; draw();
     const t0 = performance.now();
     try {
-      const r = await askAgent([{ role: 'user', content: t.q }], { session: 'eval-' + V + '-' + t.id });
+      const r = await askAgent([{ role: 'user', content: t.q }], { version: V, session: 'eval-' + V + '-' + t.id });
       res[t.id] = { reply: r.reply, log_id: r.log_id, ms: performance.now() - t0 };
     } catch (e) { res[t.id] = { err: e.message }; }
     draw();

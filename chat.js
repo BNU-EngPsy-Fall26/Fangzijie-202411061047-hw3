@@ -16,7 +16,7 @@ async function askAgent(messages, { session, version } = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         project: C.PROJECT,
-        system: window.buildSystem(version || C.VERSION),
+        system: window.buildSystem(version || C.VERSION, { includeW09: version === undefined }),
         messages: keep,
         session: session || '',
         version: version || C.VERSION,
