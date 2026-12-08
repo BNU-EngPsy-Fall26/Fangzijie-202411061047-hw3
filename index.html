@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>界面注意力诊断助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>工程心理学</span></div>
+    <nav class="top-links" aria-label="课程工具"><a href="knowledge.html">知识平台</a><a href="eval.html">评估台</a></nav>
+  </header>
+  <main>
+    <header class="hero" id="scenario-intro">
+      <div class="hero-copy">
+        <p>W05 · 选择性注意</p>
+        <h1>选课当天</h1>
+        <p>选课刚开放，你坐在自习室的电脑前。找到指定课程并提交，然后判断自己有没有选上。</p>
+      </div>
+      <div class="hero-task">
+        <p>本次选课目标</p>
+        <strong>工程心理学</strong>
+        <button id="start-scenario" class="primary" type="button">进入选课模拟</button>
+      </div>
+    </header>
+
+    <section class="panel case-panel" id="scenario" aria-labelledby="case-title" hidden>
+      <header class="heading case-heading">
+        <div><p class="context">校园选课模拟</p><h2 id="case-title" tabindex="-1">选课工作台</h2></div>
+        <button id="restart-scenario" class="secondary" type="button">重新体验</button>
+      </header>
+      <div class="scene">
+        <div class="scene-plane">
+          <img src="assets/classroom.webp" alt="" width="1200" height="750">
+          <div class="screen">
+            <div class="screen-bar">
+              <strong>本科生选课</strong>
+              <span id="screen-notice">选课开放</span>
+            </div>
+            <fieldset class="course-options">
+              <legend>可选课程</legend>
+              <label><input type="radio" name="sim-course" value="general"><span>普通心理学</span><small>周二 10:00</small></label>
+              <label><input type="radio" name="sim-course" value="engineering"><span>工程心理学</span><small>周三 14:00</small></label>
+              <label><input type="radio" name="sim-course" value="statistics"><span>心理统计学</span><small>周四 14:00</small></label>
+            </fieldset>
+            <p id="screen-course-status" class="prototype-notice" hidden></p>
+            <div class="screen-actions">
+              <button id="simulate" class="primary" type="button" disabled>提交选课</button>
+              <span id="screen-action-status" class="prototype-notice" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-result">
+        <p id="scenario-instruction">请选择「工程心理学」并提交。</p>
+        <fieldset id="outcome" class="outcome" hidden>
+          <legend>你认为刚才提交后的结果是什么？</legend>
+          <button type="button" class="secondary" value="以为已选上">已选上</button>
+          <button type="button" class="secondary" value="判断未选上">未选上</button>
+          <button type="button" class="secondary" value="不确定结果">不确定</button>
+        </fieldset>
+        <div id="debrief" tabindex="-1" hidden>
+          <p><strong>实际结果是未选上。</strong>「名额已满」出现在屏幕右上角。回想你点完提交后看向哪里，想想这个界面可以怎样改。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel design-panel" id="design-workspace" aria-labelledby="design-title" hidden>
+      <header class="heading">
+        <div><p class="context">界面优化练习</p><h2 id="design-title">你会怎么改选课页面？</h2></div>
+        <a href="knowledge.html" target="_blank" rel="noopener">查阅知识平台</a>
+      </header>
+      <form id="design-form" class="design-form">
+        <div>
+          <label for="design-observation">点完提交后，你首先看向哪里？</label>
+          <input id="design-observation" maxlength="180" placeholder="不确定也可以如实写下">
+        </div>
+        <div>
+          <label for="design-idea">你想改哪个地方？为什么？</label>
+          <textarea id="design-idea" rows="2" maxlength="500" required placeholder="先写一个你想验证的改动"></textarea>
+        </div>
+        <button id="analyze-case" class="primary" type="submit">带着方案和 AI 讨论</button>
+      </form>
+      <form id="prototype-form" class="prototype-form" hidden>
+        <div>
+          <label for="prototype-location">设置原型里的提示位置</label>
+          <select id="prototype-location" required>
+            <option value="">选择你想试的位置</option>
+            <option value="top">页面顶部</option>
+            <option value="course">课程列表下方</option>
+            <option value="action">提交按钮旁</option>
+          </select>
+        </div>
+        <button class="secondary" type="submit">用我的设置重新选课</button>
+        <p>原型保留同样的课程和提示文案，便于观察位置变化。</p>
+      </form>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">更多活动</h2>
+      <div class="practice-grid">
+        <button class="task" type="button" data-activity="attention"><strong>区分注意现象</strong><span>观察课程状态变化，判断发生了什么</span></button>
+        <button class="task" type="button" data-activity="map"><strong>校园地图与方向</strong><span>换一种地图朝向，重新判断怎么走</span></button>
+      </div>
+    </section>
+
+    <div id="extra-activities"></div>
+    <template id="activity-template">
+      <section class="panel extra-activity" hidden>
+        <header class="heading case-heading"><h2 tabindex="-1"></h2></header>
+        <div class="scenario-result">
+          <p class="activity-intro"></p>
+          <div class="activity-scene"></div>
+          <button class="activity-continue primary" type="button">继续核对</button>
+          <fieldset class="activity-answers outcome" hidden><legend></legend></fieldset>
+          <p class="activity-explanation" tabindex="-1" hidden></p>
+        </div>
+        <form class="activity-review design-form" hidden>
+          <label>你观察到了什么？<input name="observation" maxlength="180"></label>
+          <label>你会怎么改？为什么？<textarea name="idea" maxlength="500" rows="2" required></textarea></label>
+          <button class="primary" type="submit">带着方案和 AI 讨论</button>
+        </form>
+        <form class="activity-prototype prototype-form" hidden>
+          <label>选择你想试的设置<select name="mode" required><option value="">请选择</option></select></label>
+          <button class="secondary" type="submit">用我的设置再试一次</button>
+        </form>
+      </section>
+    </template>
+
+
+    <div class="workspace" id="analysis-workspace" hidden>
+
+      <section class="panel chat-panel" aria-labelledby="chat-title">
+        <header class="heading">
+          <h2 id="chat-title">和课程助手对话</h2>
+          <button id="reset" class="secondary" type="button">新对话</button>
+        </header>
+        <div id="log" class="log" role="log" aria-label="对话记录" tabindex="0">
+          <p id="welcome" class="welcome">发送你的初步方案后，和 AI 一起检查它对应的问题、预期效果和验证方法。</p>
+        </div>
+        <form id="compose">
+          <label class="visually-hidden" for="question">输入问题</label>
+          <div class="compose-row">
+            <textarea id="question" rows="2" maxlength="8000" placeholder="输入问题或写下你的观察" aria-describedby="privacy"></textarea>
+            <button id="send" class="primary" type="submit">发送</button>
+          </div>
+          <p id="privacy">对话记录在课程服务器。请勿输入姓名、学号等个人信息。AI 回答请对照课件核实。</p>
+        </form>
+      </section>
+    </div>
+
+    <figure class="classroom-footer">
+      <img src="assets/w5-driving.webp" alt="驾驶场景的三维模型，包含前方道路、仪表盘和免提音频控制区">
+      <figcaption><strong>W5 驾驶 SEEV</strong><span>道路、仪表和免提设备</span></figcaption>
+    </figure>
+  </main>
+  <script src="config.js"></script>
+  <script src="skill-w5.js"></script>
+  <script src="agent.js"></script>
+  <script src="chat.js"></script>
+  <script src="interface.js"></script>
+  <script src="simulation.js"></script>
+  <script src="activities.js"></script>
+</body>
+</html>
