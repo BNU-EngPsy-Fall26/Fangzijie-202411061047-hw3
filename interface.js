@@ -4,7 +4,6 @@ const form = document.getElementById('compose');
 const question = document.getElementById('question');
 const send = document.getElementById('send');
 const reset = document.getElementById('reset');
-const tasks = document.querySelectorAll('.activity-review button[type=submit]');
 const analyzeCase = document.getElementById('analyze-case');
 
 function setQuestion(content) {
@@ -53,8 +52,8 @@ form.addEventListener('submit', async (event) => {
   const turn = { role: 'user', content };
   send.disabled = true;
   reset.disabled = true;
-  analyzeCase.disabled = true;
-  for (const task of tasks) task.disabled = true;
+  const discussionButtons = document.querySelectorAll('#analyze-case, .activity-review button[type=submit], [data-discussion-submit]');
+  for (const button of discussionButtons) button.disabled = true;
   question.readOnly = true;
   send.textContent = '等待中';
   welcome.remove();
@@ -82,8 +81,7 @@ form.addEventListener('submit', async (event) => {
   } finally {
     send.disabled = false;
     reset.disabled = false;
-    analyzeCase.disabled = false;
-    for (const task of tasks) task.disabled = false;
+    for (const button of discussionButtons) button.disabled = false;
     question.readOnly = false;
     send.textContent = '发送';
     log.scrollTop = log.scrollHeight;

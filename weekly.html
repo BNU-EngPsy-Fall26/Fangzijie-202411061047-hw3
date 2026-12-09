@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每周任务与知识卡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>工程心理学</div>
+  <nav class="top-links" aria-label="课程工具"><a href="index.html">首页</a><a href="knowledge.html">知识平台</a><a href="eval.html">评估台</a></nav>
+</header>
+<main>
+  <header class="hero weekly-hero"><div><h1>每周任务与知识卡</h1><p>先试着作答，再查看理由和课件出处。每周的练习都可以重做。</p></div></header>
+  <nav id="week-nav" class="week-nav" aria-label="选择周次"></nav>
+  <div id="weekly-grid" class="weekly-grid"></div>
+    <div class="workspace" id="analysis-workspace" hidden>
+
+      <section class="panel chat-panel" aria-labelledby="chat-title">
+        <header class="heading">
+          <h2 id="chat-title">和课程助手对话</h2>
+          <button id="reset" class="secondary" type="button">新对话</button>
+        </header>
+        <div id="log" class="log" role="log" aria-label="对话记录" tabindex="0">
+          <p id="welcome" class="welcome">和 AI 讨论你选择的答案、理由，以及如何验证你的改法。</p>
+        </div>
+        <form id="compose">
+          <label class="visually-hidden" for="question">输入问题</label>
+          <div class="compose-row">
+            <textarea id="question" rows="2" maxlength="8000" placeholder="输入问题或写下你的观察" aria-describedby="privacy"></textarea>
+            <button id="send" class="primary" type="submit">发送</button>
+          </div>
+          <p id="privacy">对话记录在课程服务器。请勿输入姓名、学号等个人信息。AI 回答请对照课件核实。</p>
+        </form>
+      </section>
+    </div>
+</main>
+<template id="week-template">
+  <article class="panel week-card">
+    <p class="context week-topic"></p>
+    <h2></h2>
+    <p class="week-prompt"></p>
+    <fieldset class="week-options"><legend>选择你的答案</legend></fieldset>
+    <div class="week-actions">
+      <button type="button" class="primary week-submit" disabled>提交判断</button>
+      <button type="button" class="secondary week-retry" hidden>再试一次</button>
+    </div>
+    <p class="week-feedback" role="status"></p>
+    <details class="week-knowledge">
+      <summary>本周知识卡</summary>
+      <ul class="week-points"></ul><p class="week-explanation"></p>
+      <p class="reference week-source"></p>
+
+    </details>
+    <form class="week-discussion design-form" hidden>
+      <label>你的理由或改法<textarea name="reason" maxlength="500" rows="2" placeholder="写下你的观察、理由或想尝试的改法"></textarea></label>
+      <button type="submit" class="primary" data-discussion-submit>带到 AI 讨论</button>
+    </form>
+  </article>
+</template>
+<script src="config.js"></script>
+<script src="skill-w5.js"></script>
+<script src="agent.js"></script>
+<script src="chat.js"></script>
+<script src="interface.js"></script>
+<script src="weekly-data.js"></script>
+<script src="weekly.js"></script>
+</body>
+</html>

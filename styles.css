@@ -230,3 +230,27 @@ textarea { width: 100%; min-width: 0; padding: .55rem .65rem; color: inherit; ba
 .extra-activity .activity-explanation { margin-top: .7rem; }
 .extra-activity select { display: block; margin-top: .25rem; }
 .extra-activity input, .extra-activity textarea { display: block; margin-top: .25rem; }
+
+.weekly-hero { display: block; }
+.week-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1rem; }
+.week-nav a { padding: .4rem .66rem; border: 1px solid var(--line); border-radius: .5rem; background: white; text-decoration: none; }
+.weekly-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: .85rem; align-items: start; }
+.week-card { padding: 1rem; scroll-margin-top: 1rem; }
+.week-card:target { border-color: #708ed4; }
+.week-card p { line-height: 1.6; }
+.week-options { margin: .55rem 0; padding: 0; border: 0; min-width: 0; }
+.week-options label { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: .45rem; padding: .35rem .5rem; margin: .32rem 0; cursor: pointer; }
+.week-options label:has(input:checked) { background: #e8efff; border-color: #6c8cdb; }
+.week-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.week-feedback:empty { display: none; }
+.week-feedback { color: #254787; }
+.week-knowledge { margin-top: .7rem; padding: .6rem .7rem; background: #eef3fc; border-radius: .45rem; }
+.week-knowledge summary { cursor: pointer; font-weight: 700; }
+.week-knowledge .reference { color: var(--muted); font-size: .9rem; }
+.search-deck { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+.search-deck .search-target { justify-content: center; font-weight: 700; font-size: 1.2rem; }
+.target-red span { color: #9f221e; }
+.target-blue span { color: #234baf; }
+
+.week-discussion { margin-top: .65rem; padding: .65rem 0 0; }
+.week-discussion textarea { display: block; margin-top: .25rem; }
