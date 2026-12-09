@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUS 与信任评分 · 工程心理学</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="oat-theme.css">
+</head>
+<body class="oat-theme survey-app">
+<header class="top">
+  <a class="brand weekly-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>工程心理学</a>
+  <nav class="top-links" aria-label="课程工具">
+    <a href="weekly.html">每周任务</a><a href="#sus">SUS 问卷</a><a href="#trust">信任评分</a><a href="#results">导入与汇总</a>
+  </nav>
+</header>
+<main class="survey-shell">
+  <h1>可用性测试问卷</h1>
+  <p>先体验下面三项任务，再为整个网站填写一次 SUS，并根据你实际看过的 AI 回复填写信任评分。请勿填写姓名、学号或联系方式。</p>
+  <form id="survey-form" class="survey-form">
+    <section class="panel survey-card" aria-labelledby="survey-tasks">
+      <h2 id="survey-tasks">确认已完成三项任务</h2>
+      <label class="survey-task"><input type="checkbox" name="complete" value="W05" required> <span><a href="weekly.html#W05" target="_blank" rel="noopener">W05 校园选课</a>。提交选课并判断状态变化。</span></label>
+      <label class="survey-task"><input type="checkbox" name="complete" value="W06" required> <span><a href="weekly.html#W06" target="_blank" rel="noopener">W06 视觉搜索</a>。在搜索板里找到红色 O。</span></label>
+      <label class="survey-task"><input type="checkbox" name="complete" value="W08" required> <span><a href="weekly.html#W08" target="_blank" rel="noopener">W08 校园地图</a>。判断图书馆方向，再向 AI 追问一次。</span></label>
+    </section>
+    <section class="panel survey-card" id="sus" aria-labelledby="sus-title">
+      <h2 id="sus-title">SUS 问卷</h2>
+      <p>请根据整体体验评分。1 表示非常不同意，3 表示中立，5 表示非常同意。</p>
+      <div id="sus-items"></div>
+      <p class="card-source"><a href="https://hci-studies.org/methods-and-measures/downloads/SUS_Brooke1996.pdf" target="_blank" rel="noopener noreferrer">John Brooke, SUS 原版及计分方法</a>。这里使用中文译写的 10 个题项。</p>
+    </section>
+    <section class="panel survey-card" id="trust" aria-labelledby="trust-title">
+      <h2 id="trust-title">信任评分</h2>
+      <p>以下是本项目的三道体验题。1 表示非常不同意，5 表示非常同意。</p>
+      <div id="trust-items"></div>
+      <label class="survey-note">哪一步最卡？发生了什么？（选填）
+        <textarea name="issue" maxlength="500" rows="3" placeholder="可以写任务名称、当时想做什么、实际看到了什么"></textarea>
+      </label>
+      <div class="week-actions">
+        <button type="submit" class="primary">保存匿名答卷</button>
+        <button type="button" id="download-answer" class="secondary" disabled>下载本份答卷</button>
+        <button type="button" id="new-answer" class="secondary">开始新答卷</button>
+      </div>
+      <p id="survey-status" role="status"></p>
+      <p class="card-source">答卷保存在此浏览器。异地填写者可下载答卷文件，再通过你的收集渠道交给你。</p>
+    </section>
+  </form>
+  <section class="panel survey-card" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">导入与汇总</h2>
+    <p>组织者可以一次导入多份下载的答卷。同一份答卷重复导入只计一次。</p>
+    <label class="survey-note">导入匿名答卷文件 <input id="survey-import" type="file" accept=".json,application/json" multiple></label>
+    <p id="import-status" role="status"></p>
+    <p id="survey-totals" aria-live="polite"></p>
+    <button type="button" id="export-results" class="secondary" disabled>下载汇总 CSV</button>
+    <h3>参与者报告的问题</h3>
+    <ul id="survey-issues"></ul>
+  </section>
+</main>
+<script src="surveys.js"></script>
+</body>
+</html>
