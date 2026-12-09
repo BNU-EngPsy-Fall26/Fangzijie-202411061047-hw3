@@ -37,7 +37,7 @@ const W09_KNOWLEDGE = `
 - 界面设计应降低不必要的记忆负担，提供可回看的选项和状态，支持有意义的分组。识别与无提示回忆的任务不同，不能把 7±2 当作菜单条目上限（第 22–23、28 页）。
 - 自编案例：选课时可把已选课程、上课时间和冲突状态留在列表旁，方便学生回看与比较。课程原则参考第 22–23、28 页。
 `;
-function buildSystem(version = window.CONFIG.VERSION, { includeW09 = false } = {}) {
+function buildSystem(version = window.CONFIG.VERSION, { includeW09 = false, week } = {}) {
   // 保留已归档评估的原提示，普通对话启用课件补充。
   const knowledge = includeW09
     ? KNOWLEDGE.replace('W09、W10 暂无经核实的课件。', 'W09 用独立的工作记忆课件，W10 暂无经核实的课件。')
@@ -45,6 +45,12 @@ function buildSystem(version = window.CONFIG.VERSION, { includeW09 = false } = {
   const sections = [AGENT_MD, knowledge];
   if (includeW09) sections.push(W09_KNOWLEDGE);
   if (version === 'v2' || (version === 'dev' && window.CONFIG.USE_W5_SKILL)) sections.push(window.W5_SKILL);
+  if (includeW09 && window.WEEKLY_REFERENCES) {
+    const references = window.WEEKLY_REFERENCES;
+    const entries = week && references[week] ? [[week, references[week]]] : Object.entries(references);
+    sections.push('延伸阅读：只有在相关时才引用。区分课件 PDF 页码与外部文献链接，勿虚构外文页码。\n'
+      + entries.map(([id, ref]) => id + ' ' + ref.title + ' ' + ref.note + ' 原文：' + ref.url).join('\n'));
+  }
   return sections.join('\n\n');
 }
 

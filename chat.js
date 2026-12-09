@@ -6,7 +6,7 @@ function newSession() {
 }
 
 // messages：[{role:'user'|'assistant', content:'...'}, ...]，最后一条必须是用户的提问
-async function askAgent(messages, { session, version } = {}) {
+async function askAgent(messages, { session, version, week } = {}) {
   const C = window.CONFIG;
   const keep = messages.slice(-(C.KEEP_TURNS * 2 + 1));          // 只保留最近几轮（记忆窗口）
   let res;
@@ -16,7 +16,7 @@ async function askAgent(messages, { session, version } = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         project: C.PROJECT,
-        system: window.buildSystem(version || C.VERSION, { includeW09: version === undefined }),
+        system: window.buildSystem(version || C.VERSION, { includeW09: version === undefined, week }),
         messages: keep,
         session: session || '',
         version: version || C.VERSION,
