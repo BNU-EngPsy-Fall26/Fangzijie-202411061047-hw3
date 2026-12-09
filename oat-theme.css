@@ -134,3 +134,13 @@
   .chapter-nav a::after { display:none; }
   .discussion-heading { flex-wrap:wrap; }
 }
+.card-study { padding:.6rem 0; border-top:1px solid var(--line); }
+.card-study summary { font-weight:700; cursor:pointer; }
+.card-study section { padding:.6rem 0; border-bottom:1px solid var(--line); }
+.card-study section:last-child { border-bottom:0; }
+.card-study h3 { font-size:.96rem; margin:.05rem 0 .32rem; }
+.card-study p { margin:0 0 .3rem; font-size:.9rem; }
+.card-study .card-source { margin-bottom:0; font-size:.82rem; }
+@media(min-width:60.001rem) {
+  .chapter-card { max-height:calc(100vh - 2rem); overflow-y:auto; }
+}

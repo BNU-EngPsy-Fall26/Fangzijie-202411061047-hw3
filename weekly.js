@@ -4,6 +4,16 @@ const referenceMap = window.WEEKLY_REFERENCES;
 const stateByWeek = new Map();
 const navLinks = new Map();
 let current;
+const progressKey = 'engpsy-hw3-weekly-progress';
+const completedWeeks = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
+  if (Array.isArray(saved)) {
+    for (const task of tasks) if (saved.includes(task.week)) completedWeeks.add(task.week);
+  }
+} catch {
+  // Some browsers restrict storage for local files. In-page progress still works.
+}
 const taskOptions = $('scene-options');
 const chatLog = $('weekly-log');
 const questionBox = $('weekly-question');
@@ -31,9 +41,9 @@ for (const task of tasks) {
 }
 
 function renderMenu() {
-  $('chapter-progress').textContent = [...stateByWeek.values()].filter(state => state.judged).length + ' / ' + tasks.length + ' 已判断';
+  $('chapter-progress').textContent = completedWeeks.size + ' / ' + tasks.length + ' 已练习';
   for (const [week, link] of navLinks) {
-    link.toggleAttribute('data-answered', stateByWeek.get(week).judged);
+    link.toggleAttribute('data-answered', completedWeeks.has(week));
     if (current.task.week === week) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
@@ -90,6 +100,21 @@ function renderKnowledge() {
     return li;
   }));
   $('card-source').textContent = '课件出处：' + task.source;
+  const study = window.WEEKLY_STUDY[task.week];
+  const sectionNodes = study.sections.map(entry => {
+    const item = document.createElement('section');
+    const heading = document.createElement('h3');
+    const body = document.createElement('p');
+    const source = document.createElement('p');
+    heading.textContent = entry.title;
+    body.textContent = entry.body;
+    source.className = 'card-source';
+    source.textContent = study.document + ' 第 ' + entry.pages + ' 页';
+    item.append(heading, body, source);
+    return item;
+  });
+  $('card-sections').replaceChildren(...sectionNodes);
+  $('card-study').open = false;
   const reference = referenceMap[task.week];
   $('reference-link').href = reference.url;
   $('reference-link').textContent = reference.title;
@@ -165,6 +190,12 @@ $('scene-judge').onsubmit = event => {
   event.preventDefault();
   if (!current.started || current.option === null || current.judged) return;
   current.judged = true;
+  completedWeeks.add(current.task.week);
+  try {
+    localStorage.setItem(progressKey, JSON.stringify([...completedWeeks]));
+  } catch {
+    // Continue in this tab if local persistence is unavailable.
+  }
   renderTask();
   renderMenu();
   renderDiscussion();

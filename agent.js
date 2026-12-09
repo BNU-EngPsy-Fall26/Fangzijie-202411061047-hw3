@@ -45,6 +45,13 @@ function buildSystem(version = window.CONFIG.VERSION, { includeW09 = false, week
   const sections = [AGENT_MD, knowledge];
   if (includeW09) sections.push(W09_KNOWLEDGE);
   if (version === 'v2' || (version === 'dev' && window.CONFIG.USE_W5_SKILL)) sections.push(window.W5_SKILL);
+  if (includeW09 && window.WEEKLY_STUDY) {
+    const study = window.WEEKLY_STUDY;
+    const chapters = week && study[week] ? [[week, study[week]]] : Object.entries(study);
+    sections.push('课件详解。引用时保留文件和 PDF 页码，设计练习属于应用示例。\n'
+      + chapters.map(([id, card]) => id + ' ' + card.sections.map(entry =>
+        entry.title + '：' + entry.body + '（' + card.document + ' 第 ' + entry.pages + ' 页）').join('\n')).join('\n\n'));
+  }
   if (includeW09 && window.WEEKLY_REFERENCES) {
     const references = window.WEEKLY_REFERENCES;
     const entries = week && references[week] ? [[week, references[week]]] : Object.entries(references);
